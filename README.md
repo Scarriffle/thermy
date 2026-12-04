@@ -94,8 +94,22 @@ Pro Eintrag legt Thermy ein Gerät an, darunter:
   Fenster das Preset **„Fenster offen"**, sonst *Normal*; das Preset ist eine reine Anzeige und
   lässt sich nicht umstellen. `hvac_action` zeigt *heizt* / *bereit* / *aus* und steht bei
   offenem Fenster auf *aus*, nicht auf *bereit*.
-Attribute der Climate-Entität zum Debuggen: `external_temperature`, `window_open`,
-`calling_for_heat`, `external_sensor`, `thermostats`.
+Attribute der Climate-Entität: `external_temperature`, `window_open`, `call_for_heat`,
+`external_sensor`, `thermostats`.
+
+## Fenstersymbol auf der Karte
+
+Die [better-thermostat-ui-card](https://github.com/KartoffelToby/better-thermostat-ui-card)
+zeigt bei offenem Fenster ein Fenstersymbol im Temperaturring. Sie erkennt eine passende
+Entität am Attribut `call_for_heat` und liest dann `window_open` — beides liefert Thermy,
+die Karte funktioniert also ohne Konfiguration damit, inklusive der Verzögerungen.
+
+Installieren über HACS (Frontend, das Repo liegt auf GitHub), dann eine Karte vom Typ
+*Better Thermostat Normal UI Card* auf die Thermy-Entität zeigen lassen.
+
+Nebenwirkung: Die Karte behandelt Thermy damit wie eine Better-Thermostat-Entität und
+ignoriert ihre eigene Option `humidity_sensor`. Luftfeuchte zeigt sie nur, wenn die
+Climate-Entität selbst `current_humidity` liefert — Thermy tut das nicht.
 
 ## Bekannte Grenzen
 

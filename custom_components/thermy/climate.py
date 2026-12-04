@@ -209,7 +209,10 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
             "external_temperature": self._external,
             "thermostats": self._thermostats,
             "window_open": self._window_open,
-            "calling_for_heat": self._heating,
+            # Named as Better Thermostat names it: better-thermostat-ui-card
+            # treats an entity with this attribute as one of its own and then
+            # reads window_open for the window symbol.
+            "call_for_heat": self._heating,
         }
 
     # --- commands ----------------------------------------------------------
