@@ -45,14 +45,20 @@ rm -rf /tmp/thermy
 
 Updates später mit demselben Ablauf; danach Home Assistant neu starten.
 
-**HACS geht hiermit nicht.** HACS liest Custom Repositories ausschließlich über die GitHub-API,
-eine selbst gehostete Gitea-Instanz kann es nicht einlesen. Die `hacs.json` liegt trotzdem bei:
-spiegelst du das Repo irgendwann nach GitHub, lässt es sich dort ohne Änderung als Custom
-Repository mit Kategorie *Integration* eintragen.
+### HACS
+
+**Nur mit einem GitHub-Spiegel.** HACS löst Custom Repositories ausschließlich über die
+GitHub-API auf, eine selbst gehostete Gitea-Instanz kann es nicht einlesen. Die `hacs.json`
+liegt bei: spiegelst du das Repo nach `github.com/Scarriffle/thermy`, funktioniert dieser
+Button ohne weitere Änderung.
+
+[![Repo in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Scarriffle&repository=thermy&category=integration)
 
 ## Einrichten
 
-**Einstellungen → Geräte & Dienste → Helfer → Helfer anlegen → Thermy**
+[![Thermy einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=thermy)
+
+Oder von Hand: **Einstellungen → Geräte & Dienste → Helfer → Helfer anlegen → Thermy**
 (die Integration ist als Helfer registriert, nicht unter *Integration hinzufügen*).
 
 | Feld | Bedeutung | Default |
