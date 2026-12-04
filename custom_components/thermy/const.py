@@ -1,10 +1,10 @@
-"""Constants for the External Thermostat integration."""
+"""Constants for the Thermy integration."""
 
 from __future__ import annotations
 
 from datetime import timedelta
 
-DOMAIN = "external_thermostat"
+DOMAIN = "thermy"
 
 CONF_CLIMATE_ENTITIES = "climate_entities"
 CONF_SENSOR = "sensor"

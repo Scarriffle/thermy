@@ -1,9 +1,9 @@
 {
-  "title": "External Thermostat",
+  "title": "Thermy",
   "config": {
     "step": {
       "user": {
-        "title": "External Thermostat",
+        "title": "Thermy",
         "description": "Regulates one or more thermostats on an external temperature sensor.",
         "data": {
           "name": "Name",
@@ -31,7 +31,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "External Thermostat",
+        "title": "Thermy",
         "data": {
           "climate_entities": "Thermostats",
           "sensor": "External temperature sensor",

@@ -1,4 +1,4 @@
-"""Config and options flow for the External Thermostat integration."""
+"""Config and options flow for the Thermy integration."""
 
 from __future__ import annotations
 

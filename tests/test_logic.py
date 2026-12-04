@@ -4,7 +4,7 @@ import pathlib
 import sys
 
 sys.path.insert(
-    0, str(pathlib.Path(__file__).resolve().parents[1] / "custom_components" / "external_thermostat")
+    0, str(pathlib.Path(__file__).resolve().parents[1] / "custom_components" / "thermy")
 )
 
 from logic import should_heat, windows_open  # noqa: E402

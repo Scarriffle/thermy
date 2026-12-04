@@ -1,4 +1,4 @@
-# External Thermostat
+# Thermy
 
 Eine Home-Assistant-Integration, die ein Thermostat auf einen **externen** Temperatursensor regelt.
 
@@ -31,19 +31,28 @@ sofort wieder auf Vollgas, denn nur so heizt es ungebremst.
 
 ## Installation
 
-### HACS
+Den Ordner `custom_components/thermy/` nach `/config/custom_components/` auf dem
+Home-Assistant-Host kopieren (Samba, SSH oder File-Editor-Add-on), dann Home Assistant neu starten.
 
-1. HACS → ⋮ → *Custom repositories* → URL dieses Repos, Kategorie **Integration**
-2. *External Thermostat* herunterladen
-3. Home Assistant neu starten
+Direkt aus dem Repo heraus:
 
-### Manuell
+```bash
+cd /config/custom_components
+git clone --depth 1 https://git.scarriffle.com/Scarriffle/thermy.git /tmp/thermy
+cp -r /tmp/thermy/custom_components/thermy .
+rm -rf /tmp/thermy
+```
 
-`custom_components/external_thermostat/` nach `/config/custom_components/` kopieren, HA neu starten.
+Updates später mit demselben Ablauf; danach Home Assistant neu starten.
+
+**HACS geht hiermit nicht.** HACS liest Custom Repositories ausschließlich über die GitHub-API,
+eine selbst gehostete Gitea-Instanz kann es nicht einlesen. Die `hacs.json` liegt trotzdem bei:
+spiegelst du das Repo irgendwann nach GitHub, lässt es sich dort ohne Änderung als Custom
+Repository mit Kategorie *Integration* eintragen.
 
 ## Einrichten
 
-**Einstellungen → Geräte & Dienste → Helfer → Helfer anlegen → External Thermostat**
+**Einstellungen → Geräte & Dienste → Helfer → Helfer anlegen → Thermy**
 (die Integration ist als Helfer registriert, nicht unter *Integration hinzufügen*).
 
 | Feld | Bedeutung | Default |

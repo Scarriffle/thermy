@@ -1,4 +1,4 @@
-"""The External Thermostat integration."""
+"""The Thermy integration."""
 
 from __future__ import annotations
 
