@@ -132,7 +132,10 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
             ),
         }
 
-        self._hvac_mode = HVACMode.OFF
+        # A freshly added entry starts heating: nobody sets up a heating
+        # integration to then wonder why nothing heats. A restart restores
+        # whatever it was last set to instead.
+        self._hvac_mode = HVACMode.HEAT
         self._preset_mode = PRESET_NONE
         self._target_temp: float | None = None
         self._external: float | None = None
