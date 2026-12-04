@@ -54,6 +54,18 @@
       "window": {
         "name": "Fenster"
       }
+    },
+    "climate": {
+      "thermy": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "Normal",
+              "window_open": "Fenster offen"
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -54,6 +54,18 @@
       "window": {
         "name": "Window"
       }
+    },
+    "climate": {
+      "thermy": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "Normal",
+              "window_open": "Window open"
+            }
+          }
+        }
+      }
     }
   }
 }

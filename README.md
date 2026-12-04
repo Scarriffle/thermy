@@ -90,8 +90,10 @@ richtigen Sollwert.
 
 Pro Eintrag legt Thermy ein Gerät an, darunter:
 
-- eine **`climate`-Entität** — dein Bedienelement. `hvac_action` zeigt *heizt* / *bereit* / *aus*;
-  bei offenem Fenster steht sie auf *aus*, nicht auf *bereit*.
+- eine **`climate`-Entität** — dein Bedienelement. In ihrer Detailansicht steht bei offenem
+  Fenster das Preset **„Fenster offen"**, sonst *Normal*; das Preset ist eine reine Anzeige und
+  lässt sich nicht umstellen. `hvac_action` zeigt *heizt* / *bereit* / *aus* und steht bei
+  offenem Fenster auf *aus*, nicht auf *bereit*.
 - eine **`binary_sensor`-Entität „Fenster"** — nur wenn Fenstersensoren konfiguriert sind. An,
   solange ein Fenster die Heizung blockiert, also inklusive der eingestellten Verzögerungen.
   Nicht dasselbe wie deine rohen Fenstersensoren: sie zeigt, was Thermy gerade *glaubt*.
