@@ -105,6 +105,35 @@ Pro Eintrag legt Thermy ein Gerät an, darunter:
 Attribute der Climate-Entität: `external_temperature`, `window_open`, `call_for_heat`,
 `external_sensor`, `thermostats`.
 
+## Lovelace-Karte mit Dropdown
+
+`www/thermy-card.js` ist ein gebauter Fork der
+[better-thermostat-ui-card](https://github.com/KartoffelToby/better-thermostat-ui-card)
+(Version 3.4.0), dessen Preset-Feature bei `style: dropdown` ein echtes Auswahlmenü mit
+Text zeichnet statt einer Leiste aus Symbolen. Sonst ist nichts geändert.
+
+Auf dem Home-Assistant-Host:
+
+```bash
+mkdir -p /config/www && cd /config/www
+curl -O https://git.scarriffle.com/Scarriffle/thermy/raw/branch/main/www/thermy-card.js
+```
+
+Dann die Original-Karte in HACS deinstallieren — der Fork benutzt dieselben Element-Namen,
+beide gleichzeitig geben eine leere Karte. Danach unter *Einstellungen → Dashboards → ⋮ →
+Ressourcen* die URL `/local/thermy-card.js` als **JavaScript-Modul** eintragen und neu laden.
+In der Browser-Konsole steht dann `Better Thermostat UI - 3.4.0-thermy.1`.
+
+```yaml
+type: custom:better-thermostat-normal-climate-card
+entity: climate.DEINE_ENTITAET
+disable_presets: true
+features:
+  - type: climate-preset-modes
+    style: dropdown
+    preset_modes: [comfort, eco, away, none]
+```
+
 ## Fenstersymbol auf der Karte
 
 Die [better-thermostat-ui-card](https://github.com/KartoffelToby/better-thermostat-ui-card)
