@@ -1,0 +1,52 @@
+{
+  "title": "External Thermostat",
+  "config": {
+    "step": {
+      "user": {
+        "title": "External Thermostat",
+        "description": "Regulates one or more thermostats on an external temperature sensor.",
+        "data": {
+          "name": "Name",
+          "climate_entities": "Thermostats",
+          "sensor": "External temperature sensor",
+          "window_sensors": "Window sensors",
+          "hysteresis": "Hysteresis",
+          "window_open_delay": "Window open before heating stops",
+          "window_close_delay": "Window closed before heating resumes",
+          "min_temp": "Lowest settable temperature",
+          "max_temp": "Highest settable temperature",
+          "temp_step": "Step size"
+        },
+        "data_description": {
+          "climate_entities": "All thermostats in this room. They are driven at full power, so hide them from your dashboard.",
+          "window_sensors": "Heating stops while any of these is open. Leave empty if you have none.",
+          "hysteresis": "Heats until the external sensor is this far above the target, then waits until it is this far below."
+        }
+      }
+    },
+    "error": {
+      "temp_range": "The lowest temperature must be below the highest."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "External Thermostat",
+        "data": {
+          "climate_entities": "Thermostats",
+          "sensor": "External temperature sensor",
+          "window_sensors": "Window sensors",
+          "hysteresis": "Hysteresis",
+          "window_open_delay": "Window open before heating stops",
+          "window_close_delay": "Window closed before heating resumes",
+          "min_temp": "Lowest settable temperature",
+          "max_temp": "Highest settable temperature",
+          "temp_step": "Step size"
+        }
+      }
+    },
+    "error": {
+      "temp_range": "The lowest temperature must be below the highest."
+    }
+  }
+}

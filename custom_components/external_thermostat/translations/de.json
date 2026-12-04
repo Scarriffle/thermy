@@ -1,0 +1,52 @@
+{
+  "title": "Externes Thermostat",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Externes Thermostat",
+        "description": "Regelt ein oder mehrere Thermostate auf einen externen Temperatursensor.",
+        "data": {
+          "name": "Name",
+          "climate_entities": "Thermostate",
+          "sensor": "Externer Temperatursensor",
+          "window_sensors": "Fenstersensoren",
+          "hysteresis": "Hysterese",
+          "window_open_delay": "Fenster offen, bis die Heizung aus geht",
+          "window_close_delay": "Fenster zu, bis die Heizung wieder an geht",
+          "min_temp": "Niedrigste einstellbare Temperatur",
+          "max_temp": "Höchste einstellbare Temperatur",
+          "temp_step": "Schrittweite"
+        },
+        "data_description": {
+          "climate_entities": "Alle Thermostate in diesem Raum. Sie werden mit voller Leistung gefahren, blende sie im Dashboard aus.",
+          "window_sensors": "Die Heizung bleibt aus, solange einer davon offen ist. Leer lassen, wenn du keine hast.",
+          "hysteresis": "Heizt, bis der externe Sensor so weit über der Solltemperatur liegt, und wartet dann, bis er so weit darunter liegt."
+        }
+      }
+    },
+    "error": {
+      "temp_range": "Die niedrigste Temperatur muss unter der höchsten liegen."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Externes Thermostat",
+        "data": {
+          "climate_entities": "Thermostate",
+          "sensor": "Externer Temperatursensor",
+          "window_sensors": "Fenstersensoren",
+          "hysteresis": "Hysterese",
+          "window_open_delay": "Fenster offen, bis die Heizung aus geht",
+          "window_close_delay": "Fenster zu, bis die Heizung wieder an geht",
+          "min_temp": "Niedrigste einstellbare Temperatur",
+          "max_temp": "Höchste einstellbare Temperatur",
+          "temp_step": "Schrittweite"
+        }
+      }
+    },
+    "error": {
+      "temp_range": "Die niedrigste Temperatur muss unter der höchsten liegen."
+    }
+  }
+}
