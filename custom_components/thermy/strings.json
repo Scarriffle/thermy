@@ -50,11 +50,6 @@
     }
   },
   "entity": {
-    "binary_sensor": {
-      "window": {
-        "name": "Window"
-      }
-    },
     "climate": {
       "thermy": {
         "state_attributes": {

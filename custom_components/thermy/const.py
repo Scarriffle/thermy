@@ -26,8 +26,3 @@ DEFAULT_TARGET_TEMP = 20.0
 
 # A Thread/Matter write can get lost without an error, so re-check now and then.
 REASSERT_INTERVAL = timedelta(minutes=15)
-
-
-def signal_window(entry_id: str) -> str:
-    """Dispatcher signal carrying the debounced window state."""
-    return f"{DOMAIN}_{entry_id}_window"

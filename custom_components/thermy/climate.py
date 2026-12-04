@@ -32,7 +32,6 @@ from homeassistant.const import (
 )
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
-from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.event import (
     async_call_later,
@@ -60,7 +59,6 @@ from .const import (
     DEFAULT_WINDOW_OPEN_DELAY,
     DOMAIN,
     REASSERT_INTERVAL,
-    signal_window,
 )
 from .logic import should_heat, windows_open
 
@@ -108,7 +106,6 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
             manufacturer="Thermy",
             entry_type=DeviceEntryType.SERVICE,
         )
-        self._entry_id = entry_id
         self._thermostats: list[str] = list(config[CONF_CLIMATE_ENTITIES])
         self._sensor: str = config[CONF_SENSOR]
         self._windows: list[str] = list(config.get(CONF_WINDOW_SENSORS) or [])
@@ -147,7 +144,7 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
             self._target_temp = DEFAULT_TARGET_TEMP
 
         # After a restart the current window state applies at once, no delay.
-        self._set_window_open(windows_open(self._window_states()))
+        self._window_open = windows_open(self._window_states())
 
         self.async_on_remove(
             async_track_state_change_event(self.hass, [self._sensor], self._async_sensor_changed)
@@ -421,18 +418,9 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
         self._window_timer = None
         if self._window_pending is None:
             return
-        self._set_window_open(self._window_pending)
+        self._window_open = self._window_pending
         self._window_pending = None
         self.hass.async_create_task(self._async_control())
-
-    @callback
-    def _set_window_open(self, value: bool) -> None:
-        """Remember the debounced window state and tell the window entity."""
-        self._window_open = value
-        self.hass.data.setdefault(DOMAIN, {}).setdefault(self._entry_id, {})[
-            "window_open"
-        ] = value
-        async_dispatcher_send(self.hass, signal_window(self._entry_id), value)
 
     @callback
     def _cancel_window_timer(self) -> None:
