@@ -48,5 +48,12 @@
     "error": {
       "temp_range": "The lowest temperature must be below the highest."
     }
+  },
+  "entity": {
+    "binary_sensor": {
+      "window": {
+        "name": "Window"
+      }
+    }
   }
 }

@@ -58,8 +58,7 @@ Button ohne weitere Änderung.
 
 [![Thermy einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=thermy)
 
-Oder von Hand: **Einstellungen → Geräte & Dienste → Helfer → Helfer anlegen → Thermy**
-(die Integration ist als Helfer registriert, nicht unter *Integration hinzufügen*).
+Oder von Hand: **Einstellungen → Geräte & Dienste → Integration hinzufügen → Thermy**.
 
 | Feld | Bedeutung | Default |
 |---|---|---|
@@ -87,10 +86,18 @@ Matter-Thermostaten nicht offen. Am Gerätedisplay und in der Hersteller-App ste
 Maximalwert. In Home Assistant siehst du nur noch die Entität dieser Integration mit deinem
 richtigen Sollwert.
 
-## Attribute zum Debuggen
+## Was dabei entsteht
 
-`external_temperature`, `window_open`, `calling_for_heat`, `external_sensor`, `thermostats`.
-Dazu `hvac_action`: *heizt* / *bereit* / *aus*.
+Pro Eintrag legt Thermy ein Gerät an, darunter:
+
+- eine **`climate`-Entität** — dein Bedienelement. `hvac_action` zeigt *heizt* / *bereit* / *aus*;
+  bei offenem Fenster steht sie auf *aus*, nicht auf *bereit*.
+- eine **`binary_sensor`-Entität „Fenster"** — nur wenn Fenstersensoren konfiguriert sind. An,
+  solange ein Fenster die Heizung blockiert, also inklusive der eingestellten Verzögerungen.
+  Nicht dasselbe wie deine rohen Fenstersensoren: sie zeigt, was Thermy gerade *glaubt*.
+
+Attribute der Climate-Entität zum Debuggen: `external_temperature`, `window_open`,
+`calling_for_heat`, `external_sensor`, `thermostats`.
 
 ## Bekannte Grenzen
 
