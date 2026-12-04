@@ -14,9 +14,13 @@ from homeassistant.components.climate import (
 from homeassistant.components.climate.const import (
     ATTR_HVAC_MODE,
     ATTR_HVAC_MODES,
+    ATTR_PRESET_MODE,
     ATTR_MAX_TEMP,
     ATTR_MIN_TEMP,
     DOMAIN as CLIMATE_DOMAIN,
+    PRESET_COMFORT,
+    PRESET_ECO,
+    PRESET_NONE,
     SERVICE_SET_HVAC_MODE,
     SERVICE_SET_TEMPERATURE,
 )
@@ -41,22 +45,29 @@ from homeassistant.helpers.restore_state import RestoreEntity
 
 from .const import (
     CONF_CLIMATE_ENTITIES,
+    CONF_COMFORT_TEMP,
+    CONF_ECO_TEMP,
     CONF_HYSTERESIS,
     CONF_MAX_TEMP,
     CONF_MIN_TEMP,
     CONF_SENSOR,
+    CONF_SUPER_ECO_TEMP,
     CONF_TEMP_STEP,
     CONF_WINDOW_CLOSE_DELAY,
     CONF_WINDOW_OPEN_DELAY,
     CONF_WINDOW_SENSORS,
+    DEFAULT_COMFORT_TEMP,
+    DEFAULT_ECO_TEMP,
     DEFAULT_HYSTERESIS,
     DEFAULT_MAX_TEMP,
     DEFAULT_MIN_TEMP,
+    DEFAULT_SUPER_ECO_TEMP,
     DEFAULT_TARGET_TEMP,
     DEFAULT_TEMP_STEP,
     DEFAULT_WINDOW_CLOSE_DELAY,
     DEFAULT_WINDOW_OPEN_DELAY,
     DOMAIN,
+    PRESET_SUPER_ECO,
     REASSERT_INTERVAL,
 )
 from .logic import should_heat, windows_open
@@ -81,14 +92,17 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
 
     _attr_has_entity_name = True
     _attr_name = None
+    _attr_translation_key = "thermy"
     _attr_should_poll = False
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
     _attr_supported_features = (
         ClimateEntityFeature.TARGET_TEMPERATURE
+        | ClimateEntityFeature.PRESET_MODE
         | ClimateEntityFeature.TURN_ON
         | ClimateEntityFeature.TURN_OFF
     )
+    _attr_preset_modes = [PRESET_NONE, PRESET_COMFORT, PRESET_ECO, PRESET_SUPER_ECO]
 
     def __init__(self, entry_id: str, config: dict[str, Any]) -> None:
         """Initialise from the merged config entry data and options."""
@@ -108,8 +122,16 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
         self._attr_min_temp = float(config.get(CONF_MIN_TEMP, DEFAULT_MIN_TEMP))
         self._attr_max_temp = float(config.get(CONF_MAX_TEMP, DEFAULT_MAX_TEMP))
         self._attr_target_temperature_step = float(config.get(CONF_TEMP_STEP, DEFAULT_TEMP_STEP))
+        self._preset_temps = {
+            PRESET_COMFORT: float(config.get(CONF_COMFORT_TEMP, DEFAULT_COMFORT_TEMP)),
+            PRESET_ECO: float(config.get(CONF_ECO_TEMP, DEFAULT_ECO_TEMP)),
+            PRESET_SUPER_ECO: float(
+                config.get(CONF_SUPER_ECO_TEMP, DEFAULT_SUPER_ECO_TEMP)
+            ),
+        }
 
         self._hvac_mode = HVACMode.OFF
+        self._preset_mode = PRESET_NONE
         self._target_temp: float | None = None
         self._external: float | None = None
         self._heating = False
@@ -133,6 +155,8 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
                 self._target_temp = float(last.attributes[ATTR_TEMPERATURE])
             except (KeyError, TypeError, ValueError):
                 pass
+            if last.attributes.get(ATTR_PRESET_MODE) in self._attr_preset_modes:
+                self._preset_mode = last.attributes[ATTR_PRESET_MODE]
         if self._target_temp is None:
             self._target_temp = DEFAULT_TARGET_TEMP
 
@@ -190,6 +214,11 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
         return HVACAction.HEATING if self._heating else HVACAction.IDLE
 
     @property
+    def preset_mode(self) -> str:
+        """The preset whose temperature we are on, or none after a manual change."""
+        return self._preset_mode
+
+    @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """Expose what the regulation is looking at, for debugging."""
         return {
@@ -206,15 +235,24 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
     # --- commands ----------------------------------------------------------
 
     async def async_set_temperature(self, **kwargs: Any) -> None:
-        """Set the temperature we regulate to."""
+        """Set the temperature we regulate to; this leaves any preset."""
         if (temperature := kwargs.get(ATTR_TEMPERATURE)) is None:
             return
         self._target_temp = float(temperature)
+        self._preset_mode = PRESET_NONE
         await self._async_control()
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         """Switch the thermostat on or off."""
         self._hvac_mode = hvac_mode
+        await self._async_control()
+
+    async def async_set_preset_mode(self, preset_mode: str) -> None:
+        """Switch to a preset and take its temperature."""
+        self._preset_mode = preset_mode
+        # PRESET_NONE has no temperature of its own: it keeps the current one.
+        if (temperature := self._preset_temps.get(preset_mode)) is not None:
+            self._target_temp = temperature
         await self._async_control()
 
     async def async_turn_on(self) -> None:
@@ -374,6 +412,7 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
             _LOGGER.debug("%s was set to %s, taking that as the new target",
                           new_state.entity_id, temperature)
             self._target_temp = temperature
+            self._preset_mode = PRESET_NONE
             changed = True
         if new_state.state == HVACMode.HEAT and self._hvac_mode == HVACMode.OFF:
             self._hvac_mode = HVACMode.HEAT

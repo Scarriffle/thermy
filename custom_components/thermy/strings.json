@@ -15,7 +15,10 @@
           "window_close_delay": "Window closed before heating resumes",
           "min_temp": "Lowest settable temperature",
           "max_temp": "Highest settable temperature",
-          "temp_step": "Step size"
+          "temp_step": "Step size",
+          "comfort_temp": "Comfort temperature",
+          "eco_temp": "Eco temperature",
+          "super_eco_temp": "Super eco temperature"
         },
         "data_description": {
           "climate_entities": "All thermostats in this room. They are driven at full power, so hide them from your dashboard.",
@@ -41,12 +44,31 @@
           "window_close_delay": "Window closed before heating resumes",
           "min_temp": "Lowest settable temperature",
           "max_temp": "Highest settable temperature",
-          "temp_step": "Step size"
+          "temp_step": "Step size",
+          "comfort_temp": "Comfort temperature",
+          "eco_temp": "Eco temperature",
+          "super_eco_temp": "Super eco temperature"
         }
       }
     },
     "error": {
       "temp_range": "The lowest temperature must be below the highest."
+    }
+  },
+  "entity": {
+    "climate": {
+      "thermy": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "Manual",
+              "comfort": "Comfort",
+              "eco": "Eco",
+              "super_eco": "Super eco"
+            }
+          }
+        }
+      }
     }
   }
 }

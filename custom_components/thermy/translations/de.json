@@ -15,7 +15,10 @@
           "window_close_delay": "Fenster zu, bis die Heizung wieder an geht",
           "min_temp": "Niedrigste einstellbare Temperatur",
           "max_temp": "Höchste einstellbare Temperatur",
-          "temp_step": "Schrittweite"
+          "temp_step": "Schrittweite",
+          "comfort_temp": "Komfort-Temperatur",
+          "eco_temp": "Eco-Temperatur",
+          "super_eco_temp": "Super-Eco-Temperatur"
         },
         "data_description": {
           "climate_entities": "Alle Thermostate in diesem Raum. Sie werden mit voller Leistung gefahren, blende sie im Dashboard aus.",
@@ -41,12 +44,31 @@
           "window_close_delay": "Fenster zu, bis die Heizung wieder an geht",
           "min_temp": "Niedrigste einstellbare Temperatur",
           "max_temp": "Höchste einstellbare Temperatur",
-          "temp_step": "Schrittweite"
+          "temp_step": "Schrittweite",
+          "comfort_temp": "Komfort-Temperatur",
+          "eco_temp": "Eco-Temperatur",
+          "super_eco_temp": "Super-Eco-Temperatur"
         }
       }
     },
     "error": {
       "temp_range": "Die niedrigste Temperatur muss unter der höchsten liegen."
+    }
+  },
+  "entity": {
+    "climate": {
+      "thermy": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "Manuell",
+              "comfort": "Komfort",
+              "eco": "Eco",
+              "super_eco": "Super-Eco"
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -13,17 +13,23 @@ from homeassistant.helpers import selector
 
 from .const import (
     CONF_CLIMATE_ENTITIES,
+    CONF_COMFORT_TEMP,
+    CONF_ECO_TEMP,
     CONF_HYSTERESIS,
     CONF_MAX_TEMP,
     CONF_MIN_TEMP,
     CONF_SENSOR,
+    CONF_SUPER_ECO_TEMP,
     CONF_TEMP_STEP,
     CONF_WINDOW_CLOSE_DELAY,
     CONF_WINDOW_OPEN_DELAY,
     CONF_WINDOW_SENSORS,
+    DEFAULT_COMFORT_TEMP,
+    DEFAULT_ECO_TEMP,
     DEFAULT_HYSTERESIS,
     DEFAULT_MAX_TEMP,
     DEFAULT_MIN_TEMP,
+    DEFAULT_SUPER_ECO_TEMP,
     DEFAULT_TEMP_STEP,
     DEFAULT_WINDOW_CLOSE_DELAY,
     DEFAULT_WINDOW_OPEN_DELAY,
@@ -78,6 +84,9 @@ def _schema(current: dict[str, Any], *, with_name: bool) -> vol.Schema:
     fields[vol.Required(CONF_MIN_TEMP, default=current.get(CONF_MIN_TEMP, DEFAULT_MIN_TEMP))] = _number(0, 35, 0.5, "°C")
     fields[vol.Required(CONF_MAX_TEMP, default=current.get(CONF_MAX_TEMP, DEFAULT_MAX_TEMP))] = _number(0, 35, 0.5, "°C")
     fields[vol.Required(CONF_TEMP_STEP, default=current.get(CONF_TEMP_STEP, DEFAULT_TEMP_STEP))] = _number(0.1, 1, 0.1, "K")
+    fields[vol.Required(CONF_COMFORT_TEMP, default=current.get(CONF_COMFORT_TEMP, DEFAULT_COMFORT_TEMP))] = _number(5, 30, 0.5, "°C")
+    fields[vol.Required(CONF_ECO_TEMP, default=current.get(CONF_ECO_TEMP, DEFAULT_ECO_TEMP))] = _number(5, 30, 0.5, "°C")
+    fields[vol.Required(CONF_SUPER_ECO_TEMP, default=current.get(CONF_SUPER_ECO_TEMP, DEFAULT_SUPER_ECO_TEMP))] = _number(5, 30, 0.5, "°C")
     return vol.Schema(fields)
 
 
