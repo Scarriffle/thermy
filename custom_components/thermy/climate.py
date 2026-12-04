@@ -17,7 +17,6 @@ from homeassistant.components.climate.const import (
     ATTR_MAX_TEMP,
     ATTR_MIN_TEMP,
     DOMAIN as CLIMATE_DOMAIN,
-    PRESET_NONE,
     SERVICE_SET_HVAC_MODE,
     SERVICE_SET_TEMPERATURE,
 )
@@ -67,9 +66,6 @@ _LOGGER = logging.getLogger(__name__)
 # How far two setpoints may differ and still count as the same value.
 EPSILON = 0.05
 
-# Shown in the thermostat's detail view; reports the window, cannot be set.
-PRESET_WINDOW_OPEN = "window_open"
-
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -85,17 +81,14 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
 
     _attr_has_entity_name = True
     _attr_name = None
-    _attr_translation_key = "thermy"
     _attr_should_poll = False
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]
     _attr_supported_features = (
         ClimateEntityFeature.TARGET_TEMPERATURE
-        | ClimateEntityFeature.PRESET_MODE
         | ClimateEntityFeature.TURN_ON
         | ClimateEntityFeature.TURN_OFF
     )
-    _attr_preset_modes = [PRESET_NONE, PRESET_WINDOW_OPEN]
 
     def __init__(self, entry_id: str, config: dict[str, Any]) -> None:
         """Initialise from the merged config entry data and options."""
@@ -197,11 +190,6 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
         return HVACAction.HEATING if self._heating else HVACAction.IDLE
 
     @property
-    def preset_mode(self) -> str:
-        """Says in the detail view when a window is holding the heating off."""
-        return PRESET_WINDOW_OPEN if self._window_open else PRESET_NONE
-
-    @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """Expose what the regulation is looking at, for debugging."""
         return {
@@ -228,11 +216,6 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
         """Switch the thermostat on or off."""
         self._hvac_mode = hvac_mode
         await self._async_control()
-
-    async def async_set_preset_mode(self, preset_mode: str) -> None:
-        """Ignore it: the preset reports the window, it does not set it."""
-        # Snap the dialog back to what is actually true.
-        self.async_write_ha_state()
 
     async def async_turn_on(self) -> None:
         """Switch on."""

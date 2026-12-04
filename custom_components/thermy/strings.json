@@ -48,19 +48,5 @@
     "error": {
       "temp_range": "The lowest temperature must be below the highest."
     }
-  },
-  "entity": {
-    "climate": {
-      "thermy": {
-        "state_attributes": {
-          "preset_mode": {
-            "state": {
-              "none": "Normal",
-              "window_open": "Window open"
-            }
-          }
-        }
-      }
-    }
   }
 }
