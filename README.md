@@ -70,6 +70,7 @@ Oder von Hand: **Einstellungen → Geräte & Dienste → Integration hinzufügen
 | Fenster offen, bis die Heizung aus geht | Verzögerung in Sekunden | 60 s |
 | Fenster zu, bis die Heizung wieder an geht | Verzögerung in Sekunden | 60 s |
 | Min / Max / Schrittweite | Grenzen der eigenen Entität | 5 / 30 / 0,5 °C |
+| Komfort / Eco / Super-Eco | Temperatur hinter den drei Presets | 21 / 19 / 16 °C |
 
 Alles davon ist später über *Konfigurieren* änderbar (die Integration lädt sich dann neu).
 
@@ -92,6 +93,11 @@ Pro Eintrag legt Thermy ein Gerät an, darunter:
 
 - eine **`climate`-Entität** — dein Bedienelement. `hvac_action` zeigt *heizt* / *bereit* /
   *aus* und steht bei offenem Fenster auf *aus*, nicht auf *bereit*.
+- drei **Presets**: *Komfort*, *Eco* und *Super-Eco*. Eines auszuwählen setzt die
+  Solltemperatur auf den in der Konfiguration hinterlegten Wert. Änderst du die Temperatur
+  danach von Hand — in Home Assistant oder am Thermostat selbst — springt das Preset zurück
+  auf *Manuell*, damit die Anzeige nicht lügt. *Manuell* hat keine eigene Temperatur, es
+  behält die aktuelle. Das gewählte Preset überlebt einen Neustart.
 Attribute der Climate-Entität: `external_temperature`, `window_open`, `call_for_heat`,
 `external_sensor`, `thermostats`.
 
