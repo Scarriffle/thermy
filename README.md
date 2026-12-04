@@ -98,6 +98,10 @@ Pro Eintrag legt Thermy ein Gerät an, darunter:
   danach von Hand — in Home Assistant oder am Thermostat selbst — springt das Preset zurück
   auf *Manuell*, damit die Anzeige nicht lügt. *Manuell* hat keine eigene Temperatur, es
   behält die aktuelle. Das gewählte Preset überlebt einen Neustart.
+
+  Intern heißt *Super-Eco* `away`. Grund: die better-thermostat-ui-card färbt und
+  bebildert nur die sieben Presets, die Home Assistant selbst kennt; ein eigener Name
+  bekäme dort die graue Aus-Farbe und kein Symbol. Das Label bleibt „Super-Eco".
 Attribute der Climate-Entität: `external_temperature`, `window_open`, `call_for_heat`,
 `external_sensor`, `thermostats`.
 

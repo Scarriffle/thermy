@@ -30,8 +30,5 @@ DEFAULT_COMFORT_TEMP = 21.0
 DEFAULT_ECO_TEMP = 19.0
 DEFAULT_SUPER_ECO_TEMP = 16.0
 
-# No such preset in Home Assistant core, so it carries our own translation.
-PRESET_SUPER_ECO = "super_eco"
-
 # A Thread/Matter write can get lost without an error, so re-check now and then.
 REASSERT_INTERVAL = timedelta(minutes=15)

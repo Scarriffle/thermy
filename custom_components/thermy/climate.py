@@ -18,6 +18,7 @@ from homeassistant.components.climate.const import (
     ATTR_MAX_TEMP,
     ATTR_MIN_TEMP,
     DOMAIN as CLIMATE_DOMAIN,
+    PRESET_AWAY,
     PRESET_COMFORT,
     PRESET_ECO,
     PRESET_NONE,
@@ -67,7 +68,6 @@ from .const import (
     DEFAULT_WINDOW_CLOSE_DELAY,
     DEFAULT_WINDOW_OPEN_DELAY,
     DOMAIN,
-    PRESET_SUPER_ECO,
     REASSERT_INTERVAL,
 )
 from .logic import should_heat, windows_open
@@ -102,7 +102,9 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
         | ClimateEntityFeature.TURN_ON
         | ClimateEntityFeature.TURN_OFF
     )
-    _attr_preset_modes = [PRESET_NONE, PRESET_COMFORT, PRESET_ECO, PRESET_SUPER_ECO]
+    # PRESET_AWAY carries the Super-Eco label: the better-thermostat-ui-card
+    # only colours and icons the seven presets Home Assistant core defines.
+    _attr_preset_modes = [PRESET_NONE, PRESET_COMFORT, PRESET_ECO, PRESET_AWAY]
 
     def __init__(self, entry_id: str, config: dict[str, Any]) -> None:
         """Initialise from the merged config entry data and options."""
@@ -125,7 +127,7 @@ class ExternalThermostat(ClimateEntity, RestoreEntity):
         self._preset_temps = {
             PRESET_COMFORT: float(config.get(CONF_COMFORT_TEMP, DEFAULT_COMFORT_TEMP)),
             PRESET_ECO: float(config.get(CONF_ECO_TEMP, DEFAULT_ECO_TEMP)),
-            PRESET_SUPER_ECO: float(
+            PRESET_AWAY: float(
                 config.get(CONF_SUPER_ECO_TEMP, DEFAULT_SUPER_ECO_TEMP)
             ),
         }
